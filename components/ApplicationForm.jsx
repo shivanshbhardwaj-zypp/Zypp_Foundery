@@ -17,8 +17,8 @@ function Field({ f, value, onChange }) {
       <label htmlFor={f.id}>{f.label}{f.required ? ' *' : ''}</label>
       {f.area
         ? <textarea {...p} />
-        : <input type={f.type || 'text'} pattern={f.type === 'url' ? 'https?://\\S+' : undefined}
-            title={f.type === 'url' ? 'A link starting with https://' : undefined} {...p} />}
+        : <input type={f.type || 'text'} pattern={f.type === 'url' ? 'https?://\\S+' : f.type === 'email' ? '[^\\s@]+@[^\\s@]+\\.[^\\s@]+' : undefined}
+            title={f.type === 'url' ? 'A link starting with https://' : f.type === 'email' ? 'An email like name@company.com' : undefined} {...p} />}
     </div>
   )
 }
@@ -73,7 +73,7 @@ export default function ApplicationForm({ values, setValues, picks, pct }) {
       setState('sent'); setStatus('Application received. Thank you, we will be in touch.')
       setValues({})
     } catch (err) {
-      setState('idle'); setStatus(`${err.message} Please check your connection and try again.`)
+      setState('idle'); setStatus(err.message)
     }
   }
 
