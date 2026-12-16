@@ -53,3 +53,16 @@ Put the clip at `public/akash-reel.mp4` and rebuild.
 - Headers: CSP, HSTS, no framing, nosniff, a strict referrer policy and a locked-down permissions policy. Data can only be sent to Google Apps Script.
 - CSP allows inline *scripts* because Next.js inlines its small page-bootstrap scripts in a static export. That's safe here: nothing a visitor types is ever rendered as HTML (no `dangerouslySetInnerHTML` anywhere).
 - The sheet script validates every field, stores formulas as text, drops honeypot bots and limits one application per email per 10 minutes.
+
+## Run on a server with Docker
+
+The image builds the site and serves `out/` with nginx (non-root, port 8080, same security headers as `vercel.json`). No Node runs in production.
+
+```sh
+git clone https://github.com/shivanshbhardwaj-zypp/Zypp_Foundery.git && cd Zypp_Foundery
+NEXT_PUBLIC_SITE_URL=https://your-domain docker compose up -d --build
+```
+
+- `NEXT_PUBLIC_*` values are baked in at build time: change one, then run `docker compose up -d --build` again.
+- Put HTTPS in front (your existing nginx/Caddy/Traefik/load balancer) and forward to port 8080.
+- Update: `git pull && docker compose up -d --build`.
