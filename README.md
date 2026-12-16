@@ -60,7 +60,8 @@ The image builds the site and serves `out/` with nginx (non-root, port 8080, sam
 
 ```sh
 git clone https://github.com/shivanshbhardwaj-zypp/Zypp_Foundery.git && cd Zypp_Foundery
-NEXT_PUBLIC_SITE_URL=https://your-domain docker compose up -d --build
+cp .env.example .env    # then set NEXT_PUBLIC_SITE_URL in .env
+docker compose up -d --build
 ```
 
 - `NEXT_PUBLIC_*` values are baked in at build time: change one, then run `docker compose up -d --build` again.
